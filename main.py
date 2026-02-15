@@ -40,9 +40,10 @@ def create_user():
 # Signal handler
 @receiver(post_save, sender=User)
 def handle_post_save(sender, instance, **kwargs):
-    print("Signal handler: Modifying user's first name")
-    instance.first_name = "John"
-    instance.save()  # Save inside signal
+    if instance.first_name != "John":
+        print("Signal handler: Modifying user's first name")
+        instance.first_name = "John"
+        instance.save()  # Save inside signal
 
 # In a script or view
 def create_user_with_exception():
